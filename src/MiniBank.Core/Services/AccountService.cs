@@ -36,5 +36,16 @@ public class AccountService
 
         user.Account.WithdrawMoney(amount);
     }
+
+    public BankAccount GetAccountInfo(User user)
+    {
+        if (user.Account is null)
+        {
+            throw new AccountException(
+                "У пользователя нет банковского счёта.");
+        }
+
+        return user.Account;
+    }
 }
 
