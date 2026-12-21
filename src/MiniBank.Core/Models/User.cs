@@ -1,3 +1,5 @@
+using MiniBank.Core.Exceptions;
+
 namespace MiniBank.Core.Models;
 
 public class User
@@ -7,6 +9,7 @@ public class User
     public string Login { get; private set; }
     public byte[] PasswordHash { get; private set; }
     public byte[] PasswordSalt { get; private set; }
+    public BankAccount? Account { get; private set; }
 
     public User(
         string firstName,
@@ -20,5 +23,17 @@ public class User
         Login = login;
         PasswordHash = passwordHash;
         PasswordSalt = passwordSalt;
+        Account = null;
+    }
+
+    public void SetAccount(BankAccount account)
+    {
+        if (Account is not null)
+        {
+            throw new AccountException(
+                "У пользователя уже есть банковский счёт.");
+        }
+
+        Account = account;
     }
 }
