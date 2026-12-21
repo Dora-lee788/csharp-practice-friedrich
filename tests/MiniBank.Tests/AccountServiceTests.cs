@@ -96,4 +96,159 @@ public class AccountServiceTests
             firstAccount.AccountNumber,
             secondAccount.AccountNumber);
     }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-05")]
+    public void Deposit_And_Withdraw_Should_Change_Balance()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+
+        accountService.Deposit(user, 1000);
+
+        // Действие
+        accountService.Deposit(user, 500);
+        accountService.Withdraw(user, 200);
+
+        // Проверка
+        Assert.Equal(1300, user.Account!.Balance);
+    }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-06")]
+    public void Withdraw_Should_Reject_Amount_Greater_Than_Balance()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+
+        accountService.Deposit(user, 500);
+
+        // Действие
+        AccountException exception = Assert.Throws<AccountException>(
+            () => accountService.Withdraw(user, 700));
+
+        // Проверка
+        Assert.Equal("Недостаточно средств на счёте.", exception.Message);
+        Assert.Equal(500, user.Account!.Balance);
+    }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-22")]
+    public void Deposit_Should_Reject_Zero_Amount()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+
+        // Действие
+        AccountException exception = Assert.Throws<AccountException>(
+            () => accountService.Deposit(user, 0));
+
+        // Проверка
+        Assert.Equal(
+            "Сумма пополнения должна быть больше нуля.",
+            exception.Message);
+        Assert.Equal(0, user.Account!.Balance);
+    }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-22")]
+    public void Withdraw_Should_Reject_Zero_Amount()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+        accountService.Deposit(user, 500);
+
+        // Действие
+        AccountException exception = Assert.Throws<AccountException>(
+            () => accountService.Withdraw(user, 0));
+
+        // Проверка
+        Assert.Equal(
+            "Сумма снятия должна быть больше нуля.",
+            exception.Message);
+        Assert.Equal(500, user.Account!.Balance);
+    }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-23")]
+    public void Deposit_Should_Reject_Negative_Amount()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+
+        // Действие
+        AccountException exception = Assert.Throws<AccountException>(
+            () => accountService.Deposit(user, -100));
+
+        // Проверка
+        Assert.Equal(
+            "Сумма пополнения должна быть больше нуля.",
+            exception.Message);
+        Assert.Equal(0, user.Account!.Balance);
+    }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-23")]
+    public void Withdraw_Should_Reject_Negative_Amount()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+        accountService.Deposit(user, 500);
+
+        // Действие
+        AccountException exception = Assert.Throws<AccountException>(
+            () => accountService.Withdraw(user, -100));
+
+        // Проверка
+        Assert.Equal(
+            "Сумма снятия должна быть больше нуля.",
+            exception.Message);
+        Assert.Equal(500, user.Account!.Balance);
+    }
+
+    [Fact]
+    [Trait("Story", "US-03")]
+    [Trait("TestStory", "TS-24")]
+    public void Withdraw_Should_Allow_Withdraw_Entire_Balance()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+        accountService.Deposit(user, 500);
+
+        // Действие
+        accountService.Withdraw(user, 500);
+
+        // Проверка
+        Assert.Equal(0, user.Account!.Balance);
+    }
+
+    private static User CreateUserWithAccount(AccountService accountService)
+    {
+        InMemoryUserRepository repository = new InMemoryUserRepository();
+        AuthenticationService authenticationService =
+            new AuthenticationService(repository);
+
+        User user = authenticationService.Register(
+            "Дарья",
+            "Фридрих",
+            "daria123",
+            "Pass123");
+
+        accountService.CreateAccount(user);
+
+        return user;
+    }
 }

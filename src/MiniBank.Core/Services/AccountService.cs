@@ -1,3 +1,4 @@
+using MiniBank.Core.Exceptions;
 using MiniBank.Core.Models;
 
 namespace MiniBank.Core.Services;
@@ -13,4 +14,27 @@ public class AccountService
 
         return account;
     }
+
+    public void Deposit(User user, decimal amount)
+    {
+        if (user.Account is null)
+        {
+            throw new AccountException(
+                "У пользователя нет банковского счёта.");
+        }
+
+        user.Account.DepositMoney(amount);
+    }
+
+    public void Withdraw(User user, decimal amount)
+    {
+        if (user.Account is null)
+        {
+            throw new AccountException(
+                "У пользователя нет банковского счёта.");
+        }
+
+        user.Account.WithdrawMoney(amount);
+    }
 }
+
