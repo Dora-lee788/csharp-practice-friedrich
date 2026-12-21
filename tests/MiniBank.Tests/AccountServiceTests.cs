@@ -235,6 +235,67 @@ public class AccountServiceTests
         Assert.Equal(0, user.Account!.Balance);
     }
 
+    [Fact]
+    [Trait("Story", "US-08")]
+    [Trait("TestStory", "TS-15")]
+    public void GetAccountInfo_Should_Return_User_Account_Deposits_And_Loans()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+
+        accountService.Deposit(user, 10000);
+
+        DepositService depositService = new DepositService();
+        depositService.OpenDeposit(user, 5000, 12);
+
+        LoanService loanService = new LoanService();
+        Loan loan = loanService.CreateLoanOffer(user, 10000, 12);
+        loanService.ConfirmLoan(user, loan);
+
+        // Действие
+        BankAccount account = accountService.GetAccountInfo(user);
+
+        // Проверка
+        Assert.Equal("Дарья", user.FirstName);
+        Assert.Equal("Фридрих", user.LastName);
+
+        Assert.Equal(user.Account, account);
+        Assert.False(string.IsNullOrWhiteSpace(account.AccountNumber));
+        Assert.Equal(15000, account.Balance);
+
+        Assert.Single(account.Deposits);
+        Assert.Equal(5000, account.Deposits[0].Amount);
+        Assert.Equal(12, account.Deposits[0].TermMonths);
+        Assert.Equal(500, account.Deposits[0].ExpectedIncome);
+
+        Assert.Single(user.Loans);
+        Assert.Equal(10000, user.Loans[0].Amount);
+        Assert.Equal(12, user.Loans[0].TermMonths);
+        Assert.Equal(1000, user.Loans[0].Interest);
+        Assert.Equal(11000, user.Loans[0].TotalRepayment);
+        Assert.Equal(11000, user.Loans[0].RemainingDebt);
+        Assert.False(user.Loans[0].IsRepaid);
+    }
+
+    [Fact]
+    [Trait("Story", "US-08")]
+    [Trait("TestStory", "TS-16")]
+    public void GetAccountInfo_Should_Return_Empty_Deposits_And_Loans_When_No_Products()
+    {
+        // Подготовка
+        AccountService accountService = new AccountService();
+        User user = CreateUserWithAccount(accountService);
+
+        // Действие
+        BankAccount account = accountService.GetAccountInfo(user);
+
+        // Проверка
+        Assert.NotNull(account);
+        Assert.Empty(account.Deposits);
+        Assert.Empty(user.Loans);
+    }
+
     private static User CreateUserWithAccount(AccountService accountService)
     {
         InMemoryUserRepository repository = new InMemoryUserRepository();
