@@ -18,7 +18,7 @@ public class BankAccount
         if (amount <= 0)
         {
             throw new AccountException(
-                "Сумма пополнения должна быть больше нуля.");
+                "РЎСѓРјРјР° РїРѕРїРѕР»РЅРµРЅРёСЏ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ РЅСѓР»СЏ.");
         }
 
         Balance += amount;
@@ -29,13 +29,13 @@ public class BankAccount
         if (amount <= 0)
         {
             throw new AccountException(
-                "Сумма снятия должна быть больше нуля.");
+                "РЎСѓРјРјР° СЃРЅСЏС‚РёСЏ РґРѕР»Р¶РЅР° Р±С‹С‚СЊ Р±РѕР»СЊС€Рµ РЅСѓР»СЏ.");
         }
 
         if (amount > Balance)
         {
             throw new AccountException(
-                "Недостаточно средств на счёте.");
+                "РќРµРґРѕСЃС‚Р°С‚РѕС‡РЅРѕ СЃСЂРµРґСЃС‚РІ РЅР° СЃС‡С‘С‚Рµ.");
         }
 
         Balance -= amount;
