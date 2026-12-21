@@ -20,7 +20,7 @@ public class AccountService
         if (user.Account is null)
         {
             throw new AccountException(
-                "У пользователя нет банковского счёта.");
+                "РЈ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ РЅРµС‚ Р±Р°РЅРєРѕРІСЃРєРѕРіРѕ СЃС‡С‘С‚Р°.");
         }
 
         user.Account.DepositMoney(amount);
@@ -31,7 +31,7 @@ public class AccountService
         if (user.Account is null)
         {
             throw new AccountException(
-                "У пользователя нет банковского счёта.");
+                "РЈ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ РЅРµС‚ Р±Р°РЅРєРѕРІСЃРєРѕРіРѕ СЃС‡С‘С‚Р°.");
         }
 
         user.Account.WithdrawMoney(amount);
