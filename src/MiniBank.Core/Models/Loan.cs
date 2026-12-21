@@ -1,3 +1,4 @@
+using MiniBank.Core.Exceptions;
 namespace MiniBank.Core.Models;
 
 public class Loan
@@ -21,5 +22,27 @@ public class Loan
 
         RemainingDebt = TotalRepayment;
         IsRepaid = false;
+    }
+
+    public void Repay(decimal amount)
+    {
+        if (amount <= 0)
+        {
+            throw new AccountException(
+                "Сумма платежа должна быть больше нуля.");
+        }
+
+        if (amount > RemainingDebt)
+        {
+            throw new AccountException(
+                "Сумма платежа не может превышать остаток долга.");
+        }
+
+        RemainingDebt -= amount;
+
+        if (RemainingDebt == 0)
+        {
+            IsRepaid = true;
+        }
     }
 }

@@ -60,4 +60,43 @@ public class LoanService
         user.Account.DepositMoney(loan.Amount);
         user.Loans.Add(loan);
     }
+
+    public void RepayLoan(User user, decimal amount)
+    {
+        if (user.Account is null)
+        {
+            throw new AccountException(
+                "У пользователя нет банковского счёта.");
+        }
+
+        Loan? loan = user.Loans.FirstOrDefault(
+            existingLoan => !existingLoan.IsRepaid);
+
+        if (loan is null)
+        {
+            throw new AccountException(
+                "У пользователя нет непогашенного кредита.");
+        }
+
+        if (amount <= 0)
+        {
+            throw new AccountException(
+                "Сумма платежа должна быть больше нуля.");
+        }
+
+        if (amount > loan.RemainingDebt)
+        {
+            throw new AccountException(
+                "Сумма платежа не может превышать остаток долга.");
+        }
+
+        if (amount > user.Account.Balance)
+        {
+            throw new AccountException(
+                "Недостаточно средств на счёте.");
+        }
+
+        user.Account.WithdrawMoney(amount);
+        loan.Repay(amount);
+    }
 }
