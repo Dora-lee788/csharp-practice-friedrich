@@ -31,7 +31,7 @@ public class User
         if (Account is not null)
         {
             throw new AccountException(
-                "У пользователя уже есть банковский счёт.");
+                "РЈ РїРѕР»СЊР·РѕРІР°С‚РµР»СЏ СѓР¶Рµ РµСЃС‚СЊ Р±Р°РЅРєРѕРІСЃРєРёР№ СЃС‡С‘С‚.");
         }
 
         Account = account;
