@@ -10,6 +10,7 @@ public class User
     public byte[] PasswordHash { get; private set; }
     public byte[] PasswordSalt { get; private set; }
     public BankAccount? Account { get; private set; }
+    public List<Loan> Loans { get; private set; }
 
     public User(
         string firstName,
@@ -24,6 +25,7 @@ public class User
         PasswordHash = passwordHash;
         PasswordSalt = passwordSalt;
         Account = null;
+        Loans = new List<Loan>();
     }
 
     public void SetAccount(BankAccount account)
