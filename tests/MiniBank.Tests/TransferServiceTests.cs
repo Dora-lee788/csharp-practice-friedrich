@@ -155,6 +155,7 @@ public class TransferServiceTests
         Assert.Null(users[1].Account);
     }
 
+    // Метод создаёт двух пользователей и банковские счета для обоих.
     private static User[] CreateUsersWithAccounts()
     {
         User[] users = CreateUsersWithoutAccounts();
@@ -166,6 +167,7 @@ public class TransferServiceTests
         return users;
     }
 
+    // Метод создаёт двух пользователей без банковских счетов.
     private static User[] CreateUsersWithoutAccounts()
     {
         InMemoryUserRepository repository = new InMemoryUserRepository();
@@ -187,3 +189,4 @@ public class TransferServiceTests
         return new User[] { firstUser, secondUser };
     }
 }
+

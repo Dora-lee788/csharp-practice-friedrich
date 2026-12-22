@@ -79,6 +79,8 @@ public class LoanMenu
                 loanService.ConfirmLoan(user, loan);
 
                 Console.WriteLine("Кредит успешно оформлен.");
+
+                // Счёт создаётся при регистрации пользователя.
                 Console.WriteLine(
                     $"Текущий баланс: {user.Account!.Balance}");
             }
@@ -108,6 +110,8 @@ public class LoanMenu
         }
 
         Console.WriteLine($"Остаток долга: {loan.RemainingDebt}");
+
+        // Счёт создаётся при регистрации пользователя.
         Console.WriteLine($"Баланс счёта: {user.Account!.Balance}");
 
         decimal amount = ReadAmount("Введите сумму платежа: ");
@@ -118,6 +122,8 @@ public class LoanMenu
 
             Console.WriteLine("Платёж успешно выполнен.");
             Console.WriteLine($"Остаток долга: {loan.RemainingDebt}");
+
+            // Счёт создаётся при регистрации пользователя.
             Console.WriteLine($"Текущий баланс: {user.Account!.Balance}");
 
             if (loan.IsRepaid)
