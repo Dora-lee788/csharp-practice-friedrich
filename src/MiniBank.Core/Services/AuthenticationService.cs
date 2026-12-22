@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Security.Cryptography;
 using MiniBank.Core.Exceptions;
 using MiniBank.Core.Interfaces;
@@ -20,6 +21,56 @@ public class AuthenticationService
         string login,
         string password)
     {
+        if (string.IsNullOrWhiteSpace(firstName))
+        {
+            throw new AuthenticationException("Введите имя.");
+        }
+
+        if (string.IsNullOrWhiteSpace(lastName))
+        {
+            throw new AuthenticationException("Введите фамилию.");
+        }
+
+        if (string.IsNullOrWhiteSpace(login))
+        {
+            throw new AuthenticationException("Введите логин.");
+        }
+
+        if (string.IsNullOrWhiteSpace(password))
+        {
+            throw new AuthenticationException("Введите пароль.");
+        }
+
+        if (password.Length < 6)
+        {
+            throw new AuthenticationException(
+                "Пароль должен содержать минимум 6 символов.");
+        }
+
+        if (!password.Any(char.IsDigit))
+        {
+            throw new AuthenticationException(
+                "Пароль должен содержать хотя бы одну цифру.");
+        }
+
+        if (!IsValidName(firstName))
+        {
+            throw new AuthenticationException(
+                "Имя может содержать только русские или латинские буквы и дефис.");
+        }
+
+        if (!IsValidName(lastName))
+        {
+            throw new AuthenticationException(
+                "Фамилия может содержать только русские или латинские буквы и дефис.");
+        }
+
+        if (!IsValidLogin(login))
+        {
+            throw new AuthenticationException(
+                "Логин может содержать только латинские буквы, цифры и знак подчёркивания.");
+        }
+
         if (userRepository.GetByLogin(login) is not null)
         {
             throw new AuthenticationException(
@@ -56,6 +107,48 @@ public class AuthenticationService
         return user;
     }
 
+    private static bool IsValidName(string name)
+    {
+        foreach (char character in name)
+        {
+            bool isLatinLetter =
+                character >= 'A' && character <= 'Z' ||
+                character >= 'a' && character <= 'z';
+
+            bool isRussianLetter =
+                character >= 'А' && character <= 'Я' ||
+                character >= 'а' && character <= 'я' ||
+                character == 'Ё' ||
+                character == 'ё';
+
+            if (!isLatinLetter && !isRussianLetter && character != '-')
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool IsValidLogin(string login)
+    {
+        foreach (char character in login)
+        {
+            bool isLatinLetter =
+                character >= 'A' && character <= 'Z' ||
+                character >= 'a' && character <= 'z';
+
+            bool isDigit = character >= '0' && character <= '9';
+
+            if (!isLatinLetter && !isDigit && character != '_')
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     private static byte[] HashPassword(string password, byte[] salt)
     {
         return Rfc2898DeriveBytes.Pbkdf2(
@@ -78,3 +171,4 @@ public class AuthenticationService
             expectedHash);
     }
 }
+
