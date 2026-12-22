@@ -17,7 +17,7 @@
 - **Приоритет:** Must
 - **Оценка:** M
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -33,7 +33,7 @@
 - **Приоритет:** Must
 - **Оценка:** S
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -47,7 +47,7 @@
 - **Приоритет:** Must
 - **Оценка:** M
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -64,7 +64,7 @@
 - **Приоритет:** Must
 - **Оценка:** M
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -79,7 +79,7 @@
 - **Приоритет:** Must
 - **Оценка:** M
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -94,7 +94,7 @@
 - **Приоритет:** Must
 - **Оценка:** L
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -109,7 +109,7 @@
 - **Приоритет:** Must
 - **Оценка:** M
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -124,7 +124,7 @@
 - **Приоритет:** Must
 - **Оценка:** M
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -138,7 +138,7 @@
 - **Приоритет:** Must
 - **Оценка:** S
 - **Ответственный:** @Dora-lee788
-- **Статус:** ⬜ не начато
+- **Статус:** ✅ готово
 
 **Критерии приёмки:**
 
@@ -285,10 +285,10 @@
 
 - **Проверяет:** US-07, критерий 1
 - **Вид:** позитивный
-- **Предусловия:** у пользователя есть активный кредит с остатком долга 5000 и счёт с балансом 3000.
+- **Предусловия:** у пользователя есть активный кредит с остатком долга 5500 и счёт с балансом 3000.
 - **Шаги:** внести платёж по кредиту в размере 1000.
-- **Ожидаемый результат:** со счёта списано 1000; баланс становится равен 2000, остаток долга — 4000.
-- **Тестовые данные:** остаток долга — 5000; баланс — 3000; сумма платежа — 1000.
+- **Ожидаемый результат:** со счёта списано 1000; баланс становится равен 2000, остаток долга — 4500.
+- **Тестовые данные:** остаток долга — 5500; баланс — 3000; сумма платежа — 1000.
 - **Автотест:** `LoanTests.TS13_RepayLoan_Success`
 - **Статус:** ⬜ не автоматизирован
 
@@ -296,10 +296,10 @@
 
 - **Проверяет:** US-07, критерий 2
 - **Вид:** негативный
-- **Предусловия:** у пользователя есть активный кредит с остатком долга 5000 и счёт с балансом 10000.
+- **Предусловия:** у пользователя есть активный кредит с остатком долга 5500 и счёт с балансом 10000.
 - **Шаги:** попытаться внести платёж 6000.
-- **Ожидаемый результат:** система отклоняет платёж; баланс счёта остаётся равен 10000, остаток долга остаётся равен 5000.
-- **Тестовые данные:** остаток долга — 5000; баланс — 10000; сумма платежа — 6000.
+- **Ожидаемый результат:** система отклоняет платёж; баланс счёта остаётся равен 10000, остаток долга остаётся равен 5500.
+- **Тестовые данные:** остаток долга — 5500; баланс — 10000; сумма платежа — 6000.
 - **Автотест:** `LoanTests.TS14_RepayLoan_ExceedsDebt`
 - **Статус:** ⬜ не автоматизирован
 
@@ -428,12 +428,12 @@
 
 | User Story | Приоритет | Test Stories | Автотесты | Статус |
 |---|---|---|---|---|
-| US-01 Регистрация и вход | Must | TS-01, TS-02, TS-19, TS-21 | `RegistrationTests.TS01_Register_Success`; `RegistrationTests.TS02_DuplicateLogin_Fails`; `AuthenticationTests.TS19_Login_Success`; `AuthenticationTests.TS21_Login_InvalidCredentials` | ⬜ не начато |
-| US-02 Создание банковского счёта | Must | TS-03, TS-04 | `AccountTests.TS03_CreateAccount_Success`; `AccountTests.TS04_SecondAccount_Fails` | ⬜ не начато |
-| US-03 Пополнение и снятие | Must | TS-05, TS-06, TS-22, TS-23, TS-24 | `AccountTests.TS05_DepositWithdraw_Success`; `AccountTests.TS06_Withdraw_InsufficientBalance`; `AccountTests.TS22_ZeroAmount_Rejected`; `AccountTests.TS23_NegativeAmount_Rejected`; `AccountTests.TS24_Withdraw_EntireBalance` | ⬜ не начато |
-| US-04 Переводы между счетами | Must | TS-07, TS-08, TS-25 | `TransferTests.TS07_Transfer_Success`; `TransferTests.TS08_TransferToSelf_Fails`; `TransferTests.TS25_Transfer_InsufficientBalance` | ⬜ не начато |
-| US-05 Открытие вклада | Must | TS-09, TS-10 | `DepositTests.TS09_OpenDeposit_Success`; `DepositTests.TS10_InsufficientBalance_Fails` | ⬜ не начато |
-| US-06 Оформление кредита | Must | TS-11, TS-12, TS-20 | `LoanTests.TS11_CreateLoan_Success`; `LoanTests.TS12_DeclineLoan_NoChanges`; `LoanTests.TS20_SecondActiveLoan_Fails` | ⬜ не начато |
-| US-07 Погашение кредита | Must | TS-13, TS-14 | `LoanTests.TS13_RepayLoan_Success`; `LoanTests.TS14_RepayLoan_ExceedsDebt` | ⬜ не начато |
-| US-08 Просмотр информации о счёте и продуктах | Must | TS-15, TS-16 | `AccountTests.TS15_GetAccountInfo_Success`; `AccountTests.TS16_NoProducts_InfoDisplayed` | ⬜ не начато |
-| US-09 Меню и выход из банка | Must | TS-17, TS-18 | `MenuTests.TS17_LogoutAndExit_Success`; `MenuTests.TS18_InvalidOption_Handled` | ⬜ не начато |
+| US-01 Регистрация и вход | Must | TS-01, TS-02, TS-19, TS-21 | `RegistrationTests.TS01_Register_Success`; `RegistrationTests.TS02_DuplicateLogin_Fails`; `AuthenticationTests.TS19_Login_Success`; `AuthenticationTests.TS21_Login_InvalidCredentials` | ✅ готово |
+| US-02 Создание банковского счёта | Must | TS-03, TS-04 | `AccountTests.TS03_CreateAccount_Success`; `AccountTests.TS04_SecondAccount_Fails` | ✅ готово |
+| US-03 Пополнение и снятие | Must | TS-05, TS-06, TS-22, TS-23, TS-24 | `AccountTests.TS05_DepositWithdraw_Success`; `AccountTests.TS06_Withdraw_InsufficientBalance`; `AccountTests.TS22_ZeroAmount_Rejected`; `AccountTests.TS23_NegativeAmount_Rejected`; `AccountTests.TS24_Withdraw_EntireBalance` | ✅ готово |
+| US-04 Переводы между счетами | Must | TS-07, TS-08, TS-25 | `TransferTests.TS07_Transfer_Success`; `TransferTests.TS08_TransferToSelf_Fails`; `TransferTests.TS25_Transfer_InsufficientBalance` | ✅ готово |
+| US-05 Открытие вклада | Must | TS-09, TS-10 | `DepositTests.TS09_OpenDeposit_Success`; `DepositTests.TS10_InsufficientBalance_Fails` | ✅ готово |
+| US-06 Оформление кредита | Must | TS-11, TS-12, TS-20 | `LoanTests.TS11_CreateLoan_Success`; `LoanTests.TS12_DeclineLoan_NoChanges`; `LoanTests.TS20_SecondActiveLoan_Fails` | ✅ готово |
+| US-07 Погашение кредита | Must | TS-13, TS-14 | `LoanTests.TS13_RepayLoan_Success`; `LoanTests.TS14_RepayLoan_ExceedsDebt` | ✅ готово |
+| US-08 Просмотр информации о счёте и продуктах | Must | TS-15, TS-16 | `AccountTests.TS15_GetAccountInfo_Success`; `AccountTests.TS16_NoProducts_InfoDisplayed` | ✅ готово |
+| US-09 Меню и выход из банка | Must | TS-17, TS-18 | `MenuTests.TS17_LogoutAndExit_Success`; `MenuTests.TS18_InvalidOption_Handled` | ✅ готово |
