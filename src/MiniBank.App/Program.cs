@@ -1,63 +1,81 @@
-﻿using MiniBank.Core.Models;
+﻿using MiniBank.Core.Interfaces;
+using MiniBank.Core.Models;
+using MiniBank.Core.Repositories;
 using MiniBank.Core.Services;
+
+namespace MiniBank.App;
 
 internal static class Program
 {
     private static void Main()
     {
-        Console.WriteLine("Мини-банк");
-    }
+        IUserRepository userRepository = new InMemoryUserRepository();
 
-    public static void DisplayAccountInfo(User user)
-    {
+        AuthenticationService authenticationService =
+            new AuthenticationService(userRepository);
+
         AccountService accountService = new AccountService();
-        BankAccount account = accountService.GetAccountInfo(user);
+        TransferService transferService = new TransferService();
+        DepositService depositService = new DepositService();
+        LoanService loanService = new LoanService();
 
-        Console.WriteLine();
-        Console.WriteLine("=== Информация о счёте ===");
-        Console.WriteLine($"Имя: {user.FirstName}");
-        Console.WriteLine($"Фамилия: {user.LastName}");
-        Console.WriteLine($"Номер счёта: {account.AccountNumber}");
-        Console.WriteLine($"Баланс: {account.Balance}");
+        AuthenticationMenu authenticationMenu =
+            new AuthenticationMenu(authenticationService, accountService);
 
-        Console.WriteLine();
-        Console.WriteLine("=== Вклады ===");
+        AccountMenu accountMenu =
+            new AccountMenu(
+                accountService,
+                transferService,
+                depositService,
+                userRepository);
 
-        if (account.Deposits.Count == 0)
+        LoanMenu loanMenu = new LoanMenu(loanService);
+
+        while (true)
         {
-            Console.WriteLine("У вас пока нет вкладов.");
-        }
-        else
-        {
-            foreach (Deposit deposit in account.Deposits)
+            User? user = authenticationMenu.Show();
+
+            if (user is null)
             {
-                Console.WriteLine($"Сумма: {deposit.Amount}");
-                Console.WriteLine($"Срок: {deposit.TermMonths} мес.");
-                Console.WriteLine(
-                    $"Ожидаемый доход: {deposit.ExpectedIncome}");
-                Console.WriteLine();
+                Console.WriteLine("Работа банка завершена.");
+                return;
             }
-        }
 
-        Console.WriteLine("=== Кредиты ===");
-
-        if (user.Loans.Count == 0)
-        {
-            Console.WriteLine("У вас пока нет кредитов.");
-        }
-        else
-        {
-            foreach (Loan loan in user.Loans)
+            while (true)
             {
-                Console.WriteLine($"Сумма кредита: {loan.Amount}");
-                Console.WriteLine($"Срок: {loan.TermMonths} мес.");
-                Console.WriteLine($"Проценты: {loan.Interest}");
-                Console.WriteLine(
-                    $"Общая сумма возврата: {loan.TotalRepayment}");
-                Console.WriteLine($"Остаток долга: {loan.RemainingDebt}");
-                Console.WriteLine(
-                    $"Статус: {(loan.IsRepaid ? "Погашен" : "Не погашен")}");
                 Console.WriteLine();
+                Console.WriteLine("=== Меню клиента ===");
+                Console.WriteLine("1. Операции со счётом");
+                Console.WriteLine("2. Кредиты");
+                Console.WriteLine("0. Выйти из аккаунта");
+                Console.Write("Выберите действие: ");
+
+                string choice = Console.ReadLine() ?? string.Empty;
+
+                switch (choice)
+                {
+                    case "1":
+                        accountMenu.Show(user);
+                        break;
+
+                    case "2":
+                        loanMenu.Show(user);
+                        break;
+
+                    case "0":
+                        Console.WriteLine("Вы вышли из аккаунта.");
+                        break;
+
+                    default:
+                        Console.WriteLine(
+                            "Неверный пункт меню. Попробуйте ещё раз.");
+                        break;
+                }
+
+                if (choice == "0")
+                {
+                    break;
+                }
             }
         }
     }

@@ -25,7 +25,7 @@ public class AuthenticationMenu
             Console.WriteLine("=== Мини-банк ===");
             Console.WriteLine("1. Регистрация");
             Console.WriteLine("2. Вход");
-            Console.WriteLine("0. Назад");
+            Console.WriteLine("0. Выход из банка");
             Console.Write("Выберите действие: ");
 
             string choice = Console.ReadLine() ?? string.Empty;
@@ -127,4 +127,3 @@ public class AuthenticationMenu
         }
     }
 }
-
