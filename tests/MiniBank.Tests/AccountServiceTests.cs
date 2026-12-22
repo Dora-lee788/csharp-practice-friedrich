@@ -296,6 +296,8 @@ public class AccountServiceTests
         Assert.Empty(user.Loans);
     }
 
+    // Метод создаёт пользователя вместе со счётом,
+    // поэтому в тестах Account не равен null.
     private static User CreateUserWithAccount(AccountService accountService)
     {
         InMemoryUserRepository repository = new InMemoryUserRepository();
@@ -313,3 +315,4 @@ public class AccountServiceTests
         return user;
     }
 }
+

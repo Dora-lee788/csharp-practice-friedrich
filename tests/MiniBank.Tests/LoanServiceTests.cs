@@ -192,6 +192,8 @@ public class LoanServiceTests
         Assert.Single(user.Loans);
     }
 
+    // Метод создаёт пользователя вместе со счётом,
+    // поэтому в тестах Account не равен null.
     private static User CreateUserWithAccount()
     {
         InMemoryUserRepository repository = new InMemoryUserRepository();

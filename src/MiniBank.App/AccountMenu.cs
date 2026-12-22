@@ -83,6 +83,8 @@ public class AccountMenu
         {
             accountService.Deposit(user, amount);
             Console.WriteLine("Счёт успешно пополнен.");
+
+            // Счёт создаётся при регистрации пользователя.
             Console.WriteLine($"Текущий баланс: {user.Account!.Balance}");
         }
         catch (AccountException exception)
@@ -102,6 +104,8 @@ public class AccountMenu
         {
             accountService.Withdraw(user, amount);
             Console.WriteLine("Деньги успешно сняты.");
+
+            // Счёт создаётся при регистрации пользователя.
             Console.WriteLine($"Текущий баланс: {user.Account!.Balance}");
         }
         catch (AccountException exception)
@@ -133,6 +137,8 @@ public class AccountMenu
             transferService.Transfer(user, recipient, amount);
 
             Console.WriteLine("Перевод успешно выполнен.");
+
+            // Счёт создаётся при регистрации пользователя.
             Console.WriteLine($"Ваш баланс: {user.Account!.Balance}");
         }
         catch (AccountException exception)
@@ -160,6 +166,8 @@ public class AccountMenu
             Console.WriteLine($"Сумма вклада: {deposit.Amount}");
             Console.WriteLine($"Срок: {deposit.TermMonths} мес.");
             Console.WriteLine($"Ожидаемый доход: {deposit.ExpectedIncome}");
+
+            // Счёт создаётся при регистрации пользователя.
             Console.WriteLine($"Текущий баланс: {user.Account!.Balance}");
         }
         catch (AccountException exception)

@@ -188,6 +188,8 @@ public class LoanRepaymentTests
         Assert.False(loan.IsRepaid);
     }
 
+    // Метод создаёт пользователя вместе со счётом,
+    // поэтому в тестах Account не равен null.
     private static User CreateUserWithAccount()
     {
         InMemoryUserRepository repository = new InMemoryUserRepository();
@@ -206,5 +208,4 @@ public class LoanRepaymentTests
         return user;
     }
 }
-
 
